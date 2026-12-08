@@ -42,7 +42,7 @@ npm run build
 
 Only publish ideas the owner explicitly approves. Some projects are private. Never scan
 other repositories to populate this site or infer details for an early idea.
-Dynamic Vent is the only seeded early idea; project files will be added here.
+Dynamic Vent is the first published idea.
 The site renders a small Markdown subset: paragraphs and HTTPS links.
 
 ## Licensing

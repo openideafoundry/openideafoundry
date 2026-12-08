@@ -8,13 +8,14 @@ export const IDEA_SECTIONS = [
   "What exists already (CAD/code/prototypes)", "Open questions", "Who's building this?",
 ] as const;
 export type Idea = {
+  number: number;
   slug: string;
   title: string;
   blurb: string;
   sections: { title: string; content: string }[];
 };
 
-export function parseIdea(slug: string, markdown: string): Idea {
+export function parseIdea(slug: string, markdown: string): Omit<Idea, "number"> {
   const [intro, ...parts] = markdown.trim().split(/^## /m);
   const [heading, ...lines] = intro.trim().split("\n");
   const sections = parts.map((part) => {
@@ -28,8 +29,12 @@ export function parseIdea(slug: string, markdown: string): Idea {
   return { slug, title: heading.slice(2).trim(), blurb: lines.join("\n").trim(), sections };
 }
 export function getIdea(slug: string): Idea | undefined {
-  if (!publishedSlugs.some((published) => published === slug)) return undefined;
-  return parseIdea(slug, readFileSync(join(process.cwd(), "ideas", slug, "README.md"), "utf8"));
+  const index = publishedSlugs.findIndex((published) => published === slug);
+  if (index === -1) return undefined;
+  return {
+    ...parseIdea(slug, readFileSync(join(process.cwd(), "ideas", slug, "README.md"), "utf8")),
+    number: index + 1,
+  };
 }
 export function getIdeas(): Idea[] {
   return publishedSlugs.map((slug) => getIdea(slug)!);
